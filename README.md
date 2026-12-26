@@ -2,7 +2,7 @@
 
 All 12 Data Structures Laboratory C programs on one page, with one-tap copy for each program.
 
-**Live demo:** https://muzakkirbasha7.github.io/ds-lab-programs/
+**Live demo:** https://muzakkirbasha7.github.io/dsa/
 
 ## Programs
 1. Calendar — Dynamic Array of Structures
