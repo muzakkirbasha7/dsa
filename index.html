@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS Lab Programs — BCSL305</title>
+<meta name="description" content="All 12 Data Structures Lab (BCSL305) C programs with one-tap copy.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0f172a,#1e1b4b);color:#e2e8f0;min-height:100vh;padding:18px;--bgx:0px;--bgy:0px}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#818cf866,transparent 35%),radial-gradient(circle at 85% 15%,#38bdf844,transparent 30%),radial-gradient(circle at 80% 90%,#818cf855,transparent 35%);transform:translate3d(var(--bgx),var(--bgy),0)}
+body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:26px 26px;opacity:.4;transform:translate3d(calc(var(--bgx)*.5),calc(var(--bgy)*.5),0)}
+main{max-width:860px;margin:0 auto}h1{text-align:center;margin:8px 0 4px}.sub{text-align:center;color:#a5b4fc;margin:0 0 18px}
+#search{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(2,6,23,.6);color:#e2e8f0;font-size:16px;position:sticky;top:10px;z-index:5}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:18px;margin:16px 0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{margin:0;font-size:19px}.num{background:#6366f1;color:#fff;border-radius:9px;padding:2px 10px;margin-right:6px}
+button.copy{background:#818cf8;color:#111827;border:0;padding:11px 18px;border-radius:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+button.copy:active{transform:scale(.97)}
+details{margin:10px 0}summary{cursor:pointer;color:#a5b4fc}.q{color:#cbd5e1;line-height:1.55}
+pre{background:#020617;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;overflow:auto;max-height:520px}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px;line-height:1.55;color:#e0e7ff}
+.muted{color:#94a3b8;text-align:center}
+</style></head><body><main>
+<h1>💻 DS Lab Programs</h1>
+<p class="sub">Data Structures Laboratory (BCSL305) — all 12 C programs. Tap Copy on any program.</p>
+<input id="search" placeholder="🔍 Search programs... e.g. stack, linked list, graph">
+
+<section class="card" data-search="calendar — dynamic array of structures contents 13 sample programs and 81 viva questions data structures laboratory - bcsl305 1) develop a program in c for the following: a) declare a calendar as an array of 7 elements (a dynamically created array) to represent 7 days of a week. each element of the array is a structure having three fields. the first field is the name of the day (a dynamically allocated string), the second field is the date of the day (a integer), the third field is the description of the activity for a particular day (a dynamically allocated string). b) write functions create(), read() and display(); to create the calendar, to read the data from the keyboard and to print weeks activity details report on screen.">
+  <div class="head"><h2><span class="num">1</span> Calendar — Dynamic Array of Structures</h2>
+  <button class="copy" data-copy="1">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">CONTENTS 13 Sample programs and 81 viva questions DATA STRUCTURES LABORATORY - BCSL305 1) Develop a Program in C for the following: a) Declare a calendar as an array of 7 elements (A dynamically Created array) to represent 7 days of a week. Each Element of the array is a structure having three fields. The first field is the name of the Day (A dynamically allocated String), The second field is the date of the Day (A integer), the third field is the description of the activity for a particular day (A dynamically allocated String). b) Write functions create(), read() and display(); to create the calendar, to read the data from the keyboard and to print weeks activity details report on screen.</p></details>
+  <pre><code id="code-1">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Day {
+   char *dayName;
+   int date;
+   char *activity;
+};
+
+void create(struct Day *day) {
+  day-&gt;dayName = (char *)malloc(sizeof(char) * 20);
+  day-&gt;activity = (char *)malloc(sizeof(char) * 100);
+
+    printf(&quot;Enter the day name: &quot;);
+    scanf(&quot;%s&quot;, day-&gt;dayName);
+
+    printf(&quot;Enter the date: &quot;);
+    scanf(&quot;%d&quot;, &amp;day-&gt;date);
+
+    printf(&quot;Enter the activity for the day: &quot;);
+    scanf(&quot; %[^\n]s&quot;, day-&gt;activity);
+}
+
+void read(struct Day *calendar, int size) {
+  for (int i = 0; i &lt; size; i++) {
+     printf(&quot;Enter details for Day %d:\n&quot;, i + 1);
+     create(&amp;calendar[i]);
+  }
+}
+
+void display(struct Day *calendar, int size) {
+  printf(&quot;\nWeek&#x27;s Activity Details:\n&quot;);
+  for (int i = 0; i &lt; size; i++) {
+     printf(&quot;Day %d:\n&quot;, i + 1);
+     printf(&quot;Day Name: %s\n&quot;, calendar[i].dayName);
+     printf(&quot;Date: %d\n&quot;, calendar[i].date);
+     printf(&quot;Activity: %s\n&quot;, calendar[i].activity);
+     printf(&quot;\n&quot;);
+
+    }
+}
+
+void freeMemory(struct Day *calendar, int size) {
+  for (int i = 0; i &lt; size; i++) {
+     free(calendar[i].dayName);
+     free(calendar[i].activity);
+  }
+}
+
+int main() {
+   int size;
+   printf(&quot;Enter the number of days in the week: &quot;);
+   scanf(&quot;%d&quot;, &amp;size);
+
+    struct Day *calendar = (struct Day *)malloc(sizeof(struct Day) * size);
+
+    if (calendar == NULL) {
+       printf(&quot;Memory allocation failed. Exiting program.\n&quot;);
+       return 1;
+    }
+
+    read(calendar, size);
+    display(calendar, size);
+
+    freeMemory(calendar, size);
+    free(calendar);
+
+    return 0;
+}</code></pre>
+</section>
+<section class="card" data-search="string pattern matching &amp; replace data structures laboratory - bcsl305 day name: saturday date: 7 activity: earning 13 data structures laboratory - bcsl305 2) develop a program in c for the following operations on strings. a. read a main string (str), a pattern string (pat) and a replace string (rep) b. perform pattern matching operation: find and replace all occurrences of pat in str with rep if pat exists in str. report suitable messages in case pat does not exist in str support the program with functions for each of the above operations. don&#x27;t use built- in functions.">
+  <div class="head"><h2><span class="num">2</span> String Pattern Matching &amp; Replace</h2>
+  <button class="copy" data-copy="2">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">DATA STRUCTURES LABORATORY - BCSL305 Day Name: Saturday Date: 7 Activity: Earning 13 DATA STRUCTURES LABORATORY - BCSL305 2) Develop a Program in C for the following operations on Strings. a. Read a main String (STR), a Pattern String (PAT) and a Replace String (REP) b. Perform Pattern Matching Operation: Find and Replace all occurrences of PAT in STR with REP if PAT exists in STR. Report suitable messages in case PAT does not exist in STR Support the program with functions for each of the above operations. Don&#x27;t use Built- in functions.</p></details>
+  <pre><code id="code-2">#include&lt;stdio.h&gt;
+char str[50], pat[20], rep[20], ans[50];
+int c=0, m=0, i=0, j=0, k, flag=0;
+void stringmatch()
+{
+           while(str[c] !=&#x27;\0&#x27;)
+          {
+                     if(str[m] == pat[i])
+                     {
+                                i++;
+                                m++;
+                                if(pat[i] == &#x27;\0&#x27;)
+                                {
+                                           flag = 1;
+                                           for(k=0; rep[k]!=&#x27;\0&#x27;; k++, j++)
+                                           {
+                                                     ans[j] = rep[k];
+                                           }
+                                           i = 0;
+                                           c = m;
+                                }
+                     }
+                     else
+                     {
+                                ans[j]= str[c];
+                                j++;
+                                c++;
+                                m=c;
+                                i=0;
+                     }
+          }
+          ans[j]=&#x27;\0&#x27;;
+}
+void main()
+{
+          printf(&quot;\nEnter the main string:&quot;);
+          gets(str);
+          printf(&quot;\nEnter the pat string:&quot;);
+          gets(pat);
+
+          printf(&quot;\nEnter the replace string:&quot;);
+          gets(rep);
+          stringmatch();
+          if(flag == 1)
+                     printf(&quot;\nResultant string is %s&quot;, ans);
+          else
+                     printf(&quot;\nPattern string is not found&quot;);
+}</code></pre>
+</section>
+<section class="card" data-search="stack of integers (array) + palindrome sample output: enter the main string: hello aabhii howaab enter the pat string: aab enter the replace string: klmno resultant string is: hello klmnohii howklmno 15 data structures laboratory - bcsl305 3) develop a menu driven program in c for the following operations on stack of integers (array implementation of stack with maximum size max) a. push an element on to stack b. pop an element from stack c. demonstrate how stack can be used to check palindrome d. demonstrate overflow and underflow situations on stack e. display the status of stack f. exit support the program with appropriate functions for each of the above operations.">
+  <div class="head"><h2><span class="num">3</span> Stack of Integers (Array) + Palindrome</h2>
+  <button class="copy" data-copy="3">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">SAMPLE OUTPUT: Enter the main string: hello aabhii howaab Enter the pat string: aab Enter the replace string: klmno Resultant string is: hello klmnohii howklmno 15 DATA STRUCTURES LABORATORY - BCSL305 3) Develop a menu driven Program in C for the following operations on STACK of Integers (Array Implementation of Stack with maximum size MAX) a. Push an Element on to Stack b. Pop an Element from Stack c. Demonstrate how Stack can be used to check Palindrome d. Demonstrate Overflow and Underflow situations on Stack e. Display the status of Stack f. Exit Support the program with appropriate functions for each of the above operations.</p></details>
+  <pre><code id="code-3">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+#define MAX 5
+
+int s[MAX];
+int top = -1;
+
+void push(int item);
+int pop();
+void palindrome();
+void display();
+
+void main()
+{
+      int choice, item;
+      while(1)
+      {
+              printf(&quot;\n\n\n\n~~~~~~Menu~~~~~~ : &quot;);
+              printf(&quot;\n=&gt;1.Push an Element to Stack and Overflow demo &quot;);
+              printf(&quot;\n=&gt;2.Pop an Element from Stack and Underflow demo&quot;);
+              printf(&quot;\n=&gt;3.Palindrome demo &quot;);
+              printf(&quot;\n=&gt;4.Display &quot;);
+              printf(&quot;\n=&gt;5.Exit&quot;);
+              printf(&quot;\nEnter your choice: &quot;);
+              scanf(&quot;%d&quot;, &amp;choice);
+              switch(choice)
+              {
+                      case 1:        printf(&quot;\nEnter an element to be pushed: &quot;);
+                                     scanf(&quot;%d&quot;, &amp;item);
+                                     push(item);
+                                     break;
+                      case 2:        item = pop();
+
+                                    if(item != -1)
+                                             printf(&quot;\nElement popped is: %d&quot;, item);
+                                    break;
+                         case 3:    palindrome();
+                                    break;
+                         case 4:    display();
+                                    break;
+                         case 5:    exit(1);
+                         default:   printf(&quot;\nPlease enter valid choice &quot;) ;
+                                    break;
+            }
+       }
+}
+
+void push(int item)
+{
+       if(top == MAX-1)
+       {
+                printf(&quot;\n~~~~Stack overflow~~~~&quot;);
+                return;
+       }
+
+       top = top + 1 ;
+       s[top] = item;
+}
+
+int pop()
+{
+        int item;
+        if(top == -1)
+        {
+                printf(&quot;\n~~~~Stack underflow~~~~&quot;);
+                return -1;
+        }
+        item = s[top];
+        top = top - 1;
+        return item;
+}
+
+void display()
+{
+        int i;
+        if(top == -1)
+        {
+                printf(&quot;\n~~~~Stack is empty~~~~&quot;);
+                return;
+        }
+        printf(&quot;\nStack elements are:\n &quot;);
+        for(i=top; i&gt;=0 ; i--)
+                printf(&quot;| %d |\n&quot;, s[i]);
+}
+
+void palindrome()
+{
+       int flag=1,i;
+       printf(&quot;\nStack content are:\n&quot;);
+       for(i=top; i&gt;=0 ; i--)
+               printf(&quot;| %d |\n&quot;, s[i]);
+
+       printf(&quot;\nReverse of stack content are:\n&quot;);
+       for(i=0; i&lt;=top; i++)
+               printf(&quot;| %d |\n&quot;, s[i]);
+
+       for(i=0; i&lt;=top/2; i++)
+       {
+                if( s[i] != s[top-i] )
+                {
+                          flag = 0;
+                          break;
+                }
+       }
+       if(flag == 1)
+       {
+                printf(&quot;\nIt is palindrome number&quot;);
+       }
+       else
+       {
+                printf(&quot;\nIt is not a palindrome number&quot;);
+       }
+}</code></pre>
+</section>
+<section class="card" data-search="infix to postfix conversion | 33 | | 22 | | 11 | reverse of stack content are: | 11 | | 22 | | 33 | it is not a palindrome number ~~~~~~menu~~~~~ =&gt;1.push an element to stack and overflow demo =&gt;2.pop an element from stack and underflow demo =&gt;3.palindrome demo =&gt;4.display =&gt;5.exit enter your choice: 5 23 data structures laboratory - bcsl305 4) develop a program in c for converting an infix expression to postfix expression. program should support for both parenthesized and free parenthesized expressions with the operators: +, -, *, /, % (remainder), ^ (power) and alphanumeric operands.">
+  <div class="head"><h2><span class="num">4</span> Infix to Postfix Conversion</h2>
+  <button class="copy" data-copy="4">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">| 33 | | 22 | | 11 | Reverse of stack content are: | 11 | | 22 | | 33 | It is not a palindrome number ~~~~~~Menu~~~~~ =&gt;1.Push an Element to Stack and Overflow demo =&gt;2.Pop an Element from Stack and Underflow demo =&gt;3.Palindrome demo =&gt;4.Display =&gt;5.Exit Enter your choice: 5 23 DATA STRUCTURES LABORATORY - BCSL305 4) Develop a Program in C for converting an Infix Expression to Postfix Expression. Program should support for both parenthesized and free parenthesized expressions with the operators: +, -, *, /, % (Remainder), ^ (Power) and alphanumeric operands.</p></details>
+  <pre><code id="code-4">#include&lt;stdio.h&gt;
+#include&lt;ctype.h&gt;
+
+char stack[100];
+int top = -1;
+
+void push(char x)
+{
+  stack[++top] = x;
+}
+
+char pop()
+{
+  if(top == -1)
+     return -1;
+  else
+     return stack[top--];
+}
+
+int priority(char x)
+{
+   if(x == &#x27;(&#x27;)
+      return 0;
+   if(x == &#x27;+&#x27; || x == &#x27;-&#x27;)
+      return 1;
+   if(x == &#x27;*&#x27; || x == &#x27;/&#x27;)
+      return 2;
+   return 0;
+}
+
+int main()
+{
+   char exp[100];
+   char *e, x;
+   printf(&quot;Enter the expression : &quot;);
+   scanf(&quot;%s&quot;,exp);
+   printf(&quot;\n&quot;);
+   e = exp;
+
+   while(*e != &#x27;\0&#x27;)
+   {
+     if(isalnum(*e))
+        printf(&quot;%c &quot;,*e);
+     else if(*e == &#x27;(&#x27;)
+        push(*e);
+
+          else if(*e == &#x27;)&#x27;)
+          {
+             while((x = pop()) != &#x27;(&#x27;)
+                printf(&quot;%c &quot;, x);
+          }
+          else
+          {
+             while(priority(stack[top]) &gt;= priority(*e))
+                printf(&quot;%c &quot;,pop());
+             push(*e);
+          }
+          e++;
+       }
+       while(top != -1)
+       {
+         printf(&quot;%c &quot;,pop());
+       }return 0;
+
+   }
+                                           (OR)
+ #include&lt;stdio.h&gt;
+
+#include&lt;stdlib.h&gt;
+
+void evaluate();
+void push(char);
+char pop();
+int prec(char);
+
+char infix[30], postfix[30], stack[30];
+int top = -1;
+
+void main()
+{
+  printf(&quot;\n Enter the valid infix expression:&quot;);
+  scanf(&quot;%s&quot;, infix);
+  evaluate();
+  printf(&quot;\nThe entered infix expression is :\n %s \n&quot;, infix);
+  printf(&quot;\nThe corresponding postfix expression is :\n %s \n&quot;, postfix);
+}
+
+void evaluate()
+{
+  int i = 0, j = 0;
+  char symb, temp;
+
+  push(&#x27;#&#x27;);
+
+  for (i = 0; infix[i] != &#x27;\0&#x27;; i++)
+  {
+
+      symb = infix[i];
+      switch (symb)
+      {
+      case &#x27;(&#x27;:
+        push(symb);
+        break;
+
+      case &#x27;)&#x27;:
+        temp = pop();
+        while (temp != &#x27;(&#x27;)
+        {
+           postfix[j] = temp;
+           j++;
+           temp = pop();
+        }
+        break;
+      case &#x27;+&#x27;:
+      case &#x27;-&#x27;:
+      case &#x27;*&#x27;:
+      case &#x27;/&#x27;:
+      case &#x27;%&#x27;:
+      case &#x27;^&#x27;:
+      case &#x27;$&#x27;:
+        while (prec(stack[top]) &gt;= prec(symb))
+        {
+           temp = pop();
+           postfix[j] = temp;
+           j++;
+        }
+        push(symb);
+        break;
+      default:
+        postfix[j] = symb;
+        j++;
+      }
+    }
+    while (top &gt; 0)
+    {
+      temp = pop();
+      postfix[j] = temp;
+      j++;
+    }
+    postfix[j] = &#x27;\0&#x27;;
+}
+
+void push(char item)
+{
+  top = top + 1;
+  stack[top] = item;
+}
+
+char pop()
+{
+  char item;
+  item = stack[top];
+  top = top - 1;
+  return item;
+}
+
+int prec(char symb)
+{
+   int p;
+   switch (symb)
+   {
+   case &#x27;#&#x27;:
+      p = -1;
+      break;
+
+    case &#x27;(&#x27;:
+    case &#x27;)&#x27;:
+      p = 0;
+      break;
+
+    case &#x27;+&#x27;:
+    case &#x27;-&#x27;:
+      p = 1;
+      break;
+
+    case &#x27;*&#x27;:
+    case &#x27;/&#x27;:
+    case &#x27;%&#x27;:
+      p = 2;
+      break;
+
+    case &#x27;^&#x27;:
+    case &#x27;$&#x27;:
+       p = 3;
+       break;
+    }</code></pre>
+</section>
+<section class="card" data-search="suffix evaluation &amp; tower of hanoi return p; } sample output: enter the expression : a+b*c abc*+ enter the expression : (a+b)*c+(d-a) ab+c*da-+ 27 data structures laboratory - bcsl305 enter the expression : ((4+8)(6-5))/((3-2)(2+2)) 48+65-32-22+/ 28 data structures laboratory - bcsl305 5a) design, develop and implement a program in c for the following stack applications evaluation of suffix expression with single digit operands and operators: +, -, *, /, %, ^">
+  <div class="head"><h2><span class="num">5</span> Suffix Evaluation &amp; Tower of Hanoi</h2>
+  <button class="copy" data-copy="5">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">return p; } SAMPLE OUTPUT: Enter the expression : a+b*c abc*+ Enter the expression : (a+b)*c+(d-a) ab+c*da-+ 27 DATA STRUCTURES LABORATORY - BCSL305 Enter the expression : ((4+8)(6-5))/((3-2)(2+2)) 48+65-32-22+/ 28 DATA STRUCTURES LABORATORY - BCSL305 5A) Design, Develop and Implement a Program in C for the following Stack Applications Evaluation of Suffix expression with single digit operands and operators: +, -, *, /, %, ^</p></details>
+  <pre><code id="code-5">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;math.h&gt;
+#define MAX 100
+int stack[MAX];
+int top = -1;
+void push(int element);
+int pop();
+int evaluateExpression(char* expression);
+int main()
+{
+char expression[MAX];
+printf(&quot;Enter a suffix expression: &quot;);
+scanf(&quot;%s&quot;, expression);
+int result = evaluateExpression(expression);
+printf(&quot;Result: %d\n&quot;, result);
+return 0;
+}
+void push(int element)
+{
+if (top == MAX - 1)
+{
+printf(&quot;Stack Overflow\n&quot;);
+exit(0);
+}
+else
+{
+top++;
+stack[top] = element;
+}
+}
+int pop()
+{
+if (top == -1)
+{
+printf(&quot;Stack Underflow\n&quot;);
+exit(0);
+}
+else
+{
+return stack[top--];
+}
+}
+int evaluateExpression(char* expression)
+{
+
+   int i, op1, op2, result;
+   for (i = 0; expression[i]; i++)
+   {
+   if (isdigit(expression[i]))
+   {
+   push(expression[i] - &#x27;0&#x27;);
+   }
+   else
+   {
+   op2 = pop();
+   op1 = pop();
+   switch (expression[i])
+   {
+   case &#x27;+&#x27;:
+   result = op1 + op2;
+   break;
+   case &#x27;-&#x27;:
+   result = op1 - op2;
+   break;
+   case &#x27;*&#x27;:
+   result = op1 * op2;
+   break;
+   case &#x27;/&#x27;:
+   result = op1 / op2;
+   break;
+   case &#x27;%&#x27;:
+   result = op1 % op2;
+   break;
+   case &#x27;^&#x27;:
+   result = pow(op1, op2);
+   break;
+   default:
+   printf(&quot;Invalid operator\n&quot;);
+   exit(0);
+   }
+   push(result);
+   }
+   }
+   return pop();
+   }
+                                     (OR)
+  #include&lt;stdio.h&gt;
+
+#include&lt;stdlib.h&gt;
+
+#include&lt;math.h&gt;
+
+int i, top = -1;
+
+int op1, op2, res, s[20];
+char postfix[90], symb;
+
+void push(int item)
+{
+  top = top + 1;
+  s[top] = item;
+}
+
+int pop()
+{
+   int item;
+   item = s[top];
+   top = top - 1;
+   return item;
+}
+
+void main()
+{
+  printf(&quot;\nEnter a valid postfix expression:\n&quot;);
+  scanf(&quot;%s&quot;, postfix);
+  for (i = 0; postfix[i] != &#x27;\0&#x27;; i++)
+  {
+     symb = postfix[i];
+     if (isdigit(symb))
+     {
+        push(symb - &#x27;0&#x27;);
+     }
+     else
+     {
+        op2 = pop();
+        op1 = pop();
+        switch (symb)
+        {
+        case &#x27;+&#x27;:
+           push(op1 + op2);
+           break;
+        case &#x27;-&#x27;:
+           push(op1 - op2);
+           break;
+
+            case &#x27;*&#x27;:
+              push(op1 * op2);
+              break;
+            case &#x27;/&#x27;:
+              push(op1 / op2);
+              break;
+            case &#x27;%&#x27;:
+              push(op1 % op2);
+              break;
+            case &#x27;$&#x27;:
+            case &#x27;^&#x27;:
+              push(pow(op1, op2));
+              break;
+            default:
+              push(0);
+            }
+        }
+    }
+    res = pop();
+    printf(&quot;\n Result = %d&quot;, res);
+}
+
+/* ---------- 5B) Tower of Hanoi ---------- */
+#include &lt;stdio.h&gt;
+
+    // C recursive function to solve tower of hanoi puzzle
+    void towerOfHanoi(int n, char from_rod, char to_rod, char aux_rod)
+    {
+        if (n == 1)
+        {
+             printf(&quot;\n Move disk 1 from rod %c to rod %c&quot;, from_rod, to_rod);
+             return ;
+         }
+            towerOfHanoi(n-1, from_rod, aux_rod, to_rod);
+             printf(&quot;\n Move disk %d from rod %c to rod %c&quot;, n, from_rod, to_rod);
+             towerOfHanoi(n-1, aux_rod, to_rod, from_rod);
+    }
+
+       int main()
+   {
+         int n = 4; // Number of disks
+         towerOfHanoi(n, &#x27;A&#x27;, &#x27;C&#x27;, &#x27;B&#x27;);              // A, B and C are names of rods
+         return 0;
+   }
+
+                                        (OR)
+  #include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+void tower(int n, char beg, char aux, char end)
+{
+    if (n &gt; 1)
+  {
+    tower(n - 1, beg, end, aux);
+    printf(&quot;\nMove disc %d from %c to %c&quot;, n, beg, end);
+    tower(n - 1, aux, beg, end);
+  }
+  else
+    {
+      printf(&quot;\nMove disc %d from %c to %c&quot;, n, beg, end);
+    }
+}
+void main()
+{
+    int n;
+    printf(&quot;\nEnter the number of discs: \n&quot;);
+    scanf(&quot;%d&quot;, &amp; n);
+    tower(n, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;);
+    printf(&quot;\n\nTotal Number of moves are: %d&quot;, (int) pow(2, n) - 1);
+}</code></pre>
+</section>
+<section class="card" data-search="circular queue of characters sample output: move disk 1 from rod a to rod b move disk 2 from rod a to rod c move disk 1 from rod b to rod c move disk 3 from rod a to rod b move disk 1 from rod c to rod a move disk 2 from rod c to rod b move disk 1 from rod a to rod b move disk 4 from rod a to rod c move disk 1 from rod b to rod c move disk 2 from rod b to rod a move disk 1 from rod c to rod a move disk 3 from rod b to rod c move disk 1 from rod a to rod b move disk 2 from rod a to rod c move disk 1 from rod b to rod c 33 data structures laboratory - bcsl305 34 data structures laboratory - bcsl305 circular queue: 6 .design, develop and implement a menu driven program in c for the following operations on circular queue of characters (array implementation of queue with maximum size max) a. insert an element on to circular queue b. delete an element from circular queue c. demonstrate overflow and underflow situations on circular queue d. display the status of circular queue e. exit support the program with appropriate functions for each of the above operations.">
+  <div class="head"><h2><span class="num">6</span> Circular Queue of Characters</h2>
+  <button class="copy" data-copy="6">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">SAMPLE OUTPUT: Move disk 1 from rod A to rod B Move disk 2 from rod A to rod C Move disk 1 from rod B to rod C Move disk 3 from rod A to rod B Move disk 1 from rod C to rod A Move disk 2 from rod C to rod B Move disk 1 from rod A to rod B Move disk 4 from rod A to rod C Move disk 1 from rod B to rod C Move disk 2 from rod B to rod A Move disk 1 from rod C to rod A Move disk 3 from rod B to rod C Move disk 1 from rod A to rod B Move disk 2 from rod A to rod C Move disk 1 from rod B to rod C 33 DATA STRUCTURES LABORATORY - BCSL305 34 DATA STRUCTURES LABORATORY - BCSL305 CIRCULAR QUEUE: 6 .Design, Develop and Implement a menu driven Program in C for the following operations on Circular QUEUE of Characters (Array Implementation of Queue with maximum size MAX) a. Insert an Element on to Circular QUEUE b. Delete an Element from Circular QUEUE c. Demonstrate Overflow and Underflow situations on Circular QUEUE d. Display the status of Circular QUEUE e. Exit Support the program with appropriate functions for each of the above operations.</p></details>
+  <pre><code id="code-6">#include &lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+#include&lt;stdio_ext.h&gt;
+#define MAX 3
+
+char cq[MAX];
+int front = -1, rear = -1;
+
+void insert(char);
+void delete();
+void display();
+void main()
+{
+        int ch;
+        char item;
+        while(1)
+        {
+                   printf(&quot;\n\n~~Main Menu~~&quot;);
+                   printf(&quot;\n==&gt; 1. Insertion and Overflow Demo&quot;);
+                   printf(&quot;\n==&gt; 2. Deletion and Underflow Demo&quot;);
+                   printf(&quot;\n==&gt; 3. Display&quot;);
+                   printf(&quot;\n==&gt; 4. Exit&quot;);
+                   printf(&quot;\nEnter Your Choice: &quot;);
+                   scanf(&quot;%d&quot;, &amp;ch);
+                  switch(ch)
+                 {
+                             case 1:     printf(&quot;\n\nEnter the element to be inserted: &quot;);
+                                         scanf(&quot;%c&quot;, &amp;item);
+                                         insert(item);
+                                         break;
+
+                            case 2:     delete();
+                                        break;
+                            case 3:     display();
+                                        break;
+                             case 4:    exit(0);
+                             default:   printf(&quot;\n\nPlease enter a valid choice&quot;);
+                 }
+         }
+}
+
+void insert(char item)
+{
+           if(front == (rear+1)%MAX)
+           {
+                    printf(&quot;\n\n~~Circular Queue Overflow~~&quot;);
+           }
+           else
+           {
+                   if(front == -1)
+                              front = rear = 0;
+                   else
+                               rear = (rear+1)%MAX;
+                   cq[rear] = item;
+            }
+}
+
+void delete()
+{
+          char item;
+          if(front == -1)
+          {
+                    printf(&quot;\n\n~~Circular Queue Underflow~~&quot;);
+          }
+          else
+          {
+                     item = cq[front];
+                     printf(&quot;\n\nDeleted element from the queue is: %c &quot;,item );
+
+                     if(front == rear) //only one element
+                                 front = rear = -1;
+                     else
+                                front = (front+1)%MAX;
+             }
+}
+
+void display ()
+{
+            int i ;
+            if(front == -1)
+            {
+                      printf(&quot;\n\nCircular Queue Empty&quot;);
+            }
+            else
+            {
+                     printf(&quot;\nCircular Queue contents are:\n&quot;);
+                     printf(&quot;Front[%d]-&gt; &quot;, front);
+                    for(i = front; i != rear ; i = (i+1)%MAX)
+                    {
+                                  printf(&quot; %c&quot;, cq[i]);
+                    }
+                    printf(&quot; %c&quot;, cq[i]);
+                    printf(&quot; &lt;-[%d]Rear&quot;, rear);
+             }
+}</code></pre>
+</section>
+<section class="card" data-search="singly linked list — student data ==&gt; 2. deletion and underflow demo 38 data structures laboratory - bcsl305 ==&gt; 3. display ==&gt; 4. exit enter your choice: 1 enter the element to be inserted: e ~~main menu~~ ==&gt; 1. insertion and overflow demo ==&gt; 2. deletion and underflow demo ==&gt; 3. display ==&gt; 4. exit enter your choice: 3 circular queue contents are: front[1]-&gt; b c e &lt;-[0]rear ~~main menu~~ ==&gt; 1. insertion and overflow demo ==&gt; 2. deletion and underflow demo ==&gt; 3. display ==&gt; 4. exit enter your choice: 4 39 data structures laboratory - bcsl305 7) design, develop and implement a menu driven program in c for the following operations on singly linked list (sll) of student data with the fields: usn, name, branch, sem, phno a. create a sll of n students data by using front insertion. b. display the status of sll and count the number of nodes in it c. perform insertion / deletion at end of sll d. perform insertion / deletion at front of sll(demonstration of stack) e. exit">
+  <div class="head"><h2><span class="num">7</span> Singly Linked List — Student Data</h2>
+  <button class="copy" data-copy="7">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">==&gt; 2. Deletion and Underflow Demo 38 DATA STRUCTURES LABORATORY - BCSL305 ==&gt; 3. Display ==&gt; 4. Exit Enter Your Choice: 1 Enter the element to be inserted: E ~~Main Menu~~ ==&gt; 1. Insertion and Overflow Demo ==&gt; 2. Deletion and Underflow Demo ==&gt; 3. Display ==&gt; 4. Exit Enter Your Choice: 3 Circular Queue contents are: Front[1]-&gt; B C E &lt;-[0]Rear ~~Main Menu~~ ==&gt; 1. Insertion and Overflow Demo ==&gt; 2. Deletion and Underflow Demo ==&gt; 3. Display ==&gt; 4. Exit Enter Your Choice: 4 39 DATA STRUCTURES LABORATORY - BCSL305 7) Design, Develop and Implement a menu driven Program in C for the following operations on Singly Linked List (SLL) of Student Data with the fields: USN, Name, Branch, Sem, PhNo a. Create a SLL of N Students Data by using front insertion. b. Display the status of SLL and count the number of nodes in it c. Perform Insertion / Deletion at End of SLL d. Perform Insertion / Deletion at Front of SLL(Demonstration of stack) e. Exit</p></details>
+  <pre><code id="code-7">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+struct node
+{
+   char usn[25],name[25],branch[25];
+   int sem;
+   long int phone;
+   struct node *link;
+};
+typedef struct node * NODE;
+NODE start = NULL;
+int count=0;
+NODE create()
+{
+   NODE snode;
+   snode = (NODE)malloc(sizeof(struct node));
+   if(snode == NULL)
+   {
+      printf(&quot;\nMemory is not available&quot;);
+      exit(1);
+   }
+   printf(&quot;\nEnter the usn,Name,Branch, sem,PhoneNo of the student:&quot;);
+   scanf(&quot;%s %s %s %d %ld&quot;,snode-&gt;usn, snode-&gt;name, snode-&gt;branch, &amp;snode-&gt;sem,
+&amp;snode-&gt;phone);
+   snode-&gt;link=NULL;
+   count++;
+   return snode;
+}
+NODE insertfront()
+{
+   NODE temp;
+   temp = create();
+   if(start == NULL)
+
+  {
+       return temp;
+  }
+  temp-&gt;link = start;
+  return temp;
+}
+NODE deletefront()
+{
+  NODE temp;
+  if(start == NULL)
+  {
+     printf(&quot;\nLinked list is empty&quot;);
+     return NULL;
+  }
+  if(start-&gt;link == NULL)
+  {
+        printf(&quot;\nThe Student node with usn:%s is deleted &quot;,start-&gt;usn);
+        count--;
+        free(start);
+        return NULL;
+  }
+  temp = start;
+  start = start-&gt;link;
+  printf(&quot;\nThe Student node with usn:%s is deleted&quot;,temp-&gt;usn);
+  count--;
+  free(temp);
+  return start;
+}
+NODE insertend()
+{
+  NODE cur,temp;
+  temp = create();
+  if(start == NULL)
+  {
+    return temp;
+  }
+  cur = start;
+  while(cur-&gt;link !=NULL)
+  {
+      cur = cur-&gt;link;
+  }
+  cur-&gt;link = temp;
+  return start;
+}
+NODE deleteend()
+{
+
+  NODE cur,prev;
+  if(start == NULL)
+  {
+     printf(&quot;\nLinked List is empty&quot;);
+     return NULL;
+  }
+  if(start-&gt;link == NULL)
+  {
+     printf(&quot;\nThe student node with the usn:%s is deleted&quot;,start-&gt;usn);
+     free(start);
+     count--;
+     return NULL;
+  }
+  prev = NULL;
+  cur = start;
+  while(cur-&gt;link!=NULL)
+  {
+      prev = cur;
+      cur = cur-&gt;link;
+  }
+   printf(&quot;\nThe student node with the usn:%s is deleted&quot;,cur-&gt;usn);
+   free(cur);
+   prev-&gt;link = NULL;
+   count--;
+   return start;
+}
+void display()
+{
+  NODE cur;
+  int num=1;
+  if(start == NULL)
+  {
+     printf(&quot;\nNo Contents to display in SLL \n&quot;);
+     return;
+  }
+  printf(&quot;\nThe contents of SLL: \n&quot;);
+  cur = start;
+  while(cur!=NULL)
+  {
+    printf(&quot;\n||%d|| USN:%s| Name:%s| Branch:%s| Sem:%d| Ph:%ld|&quot;,num,cur-&gt;usn, cur-
+&gt;name,cur-&gt;branch, cur-&gt;sem,cur-&gt;phone);
+    cur = cur-&gt;link;
+    num++;
+  }
+  printf(&quot;\n No of student nodes is %d \n&quot;,count);
+}
+
+void stackdemo()
+{
+  int ch;
+  while(1)
+  {
+    printf(&quot;\n~~~Stack Demo using SLL~~~\n&quot;);
+    printf(&quot;\n1:Push operation \n2: Pop operation \n3: Display \n4:Exit \n&quot;);
+    printf(&quot;\nEnter your choice for stack demo&quot;);
+    scanf(&quot;%d&quot;,&amp;ch);
+    switch(ch)
+    {
+       case 1: start = insertfront();
+             break;
+       case 2: start = deletefront();
+             break;
+       case 3: display();
+            break;
+      default : return;
+    }
+  }
+  return;
+}
+int main()
+{
+   int ch,i,n;
+   while(1)
+   {
+       printf(&quot;\n~~~Menu~~~&quot;);
+       printf(&quot;\nEnter your choice for SLL operation \n&quot;);
+       printf(&quot;\n1:Create SLL of Student Nodes&quot;);
+       printf(&quot;\n2:DisplayStatus&quot;);
+       printf(&quot;\n3:InsertAtEnd&quot;);
+       printf(&quot;\n4:DeleteAtEnd&quot;);
+       printf(&quot;\n5:Stack Demo using SLL(Insertion and Deletion at Front)&quot;);
+       printf(&quot;\n6:Exit \n&quot;);
+       printf(&quot;\nEnter your choice:&quot;);
+       scanf(&quot;%d&quot;,&amp;ch);
+       switch(ch)
+       {
+       case 1 : printf(&quot;\nEnter the no of students: &quot;);
+              scanf(&quot;%d&quot;,&amp;n);
+              for(i=1;i&lt;=n;i++)
+                start = insertfront();
+              break;
+
+     case 2: display();
+
+             break;
+        case 3: start = insertend();
+             break;
+        case 4: start = deleteend();
+             break;
+        case 5: stackdemo();
+             break;
+        case 6: exit(0);
+        default: printf(&quot;\nPlease enter the valid choice&quot;);
+        }
+    }
+}</code></pre>
+</section>
+<section class="card" data-search="doubly linked list — employee data the student node with usn: 666 is deleted ~~~stack demo using sll~~~ 1:push operation 2: pop operation 3: display 4:exit enter your choice for stack demo: 3 48 data structures laboratory - bcsl305 the contents of sll: ||1|| usn:555| name:eee| branch:cs| sem:1| ph:555555| ||2|| usn:333| name:ccc| branch:ec| sem:3| ph:333333| ||3|| usn:222| name:bbb| branch:ec| sem:2| ph:222222| no of student nodes is 3 ~~~stack demo using sll~~~ 1:push operation 2: pop operation 3: display 4:exit enter your choice for stack demo: 4 ~~~menu~~~ enter your choice for sll operation 1:create sll of student nodes 2:displaystatus 3:insertatend 4:deleteatend 5:stack demo using sll(insertion and deletion at front) 6:exit enter your choice:6 49 data structures laboratory - bcsl305 8) design, develop and implement a menu driven program in c for the following operations on doubly linked list (dll) of employee data with the fields: ssn, name, dept, designation, sal, phno a. create a dll of n employees data by using end insertion. b. display the status of dll and count the number of nodes in it c. perform insertion and deletion at end of dll d. perform insertion and deletion at front of dll e. demonstrate how this dll can be used as double ended queue f. exit">
+  <div class="head"><h2><span class="num">8</span> Doubly Linked List — Employee Data</h2>
+  <button class="copy" data-copy="8">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">The Student node with usn: 666 is deleted ~~~Stack Demo using SLL~~~ 1:Push operation 2: Pop operation 3: Display 4:Exit Enter your choice for stack demo: 3 48 DATA STRUCTURES LABORATORY - BCSL305 The contents of SLL: ||1|| USN:555| Name:eee| Branch:cs| Sem:1| Ph:555555| ||2|| USN:333| Name:ccc| Branch:ec| Sem:3| Ph:333333| ||3|| USN:222| Name:bbb| Branch:ec| Sem:2| Ph:222222| No of student nodes is 3 ~~~Stack Demo using SLL~~~ 1:Push operation 2: Pop operation 3: Display 4:Exit Enter your choice for stack demo: 4 ~~~Menu~~~ Enter your choice for SLL operation 1:Create SLL of Student Nodes 2:DisplayStatus 3:InsertAtEnd 4:DeleteAtEnd 5:Stack Demo using SLL(Insertion and Deletion at Front) 6:Exit Enter your choice:6 49 DATA STRUCTURES LABORATORY - BCSL305 8) Design, Develop and Implement a menu driven Program in C for the following operations on Doubly Linked List (DLL) of Employee Data with the fields: SSN, Name, Dept, Designation, Sal, PhNo a. Create a DLL of N Employees Data by using end insertion. b. Display the status of DLL and count the number of nodes in it c. Perform Insertion and Deletion at End of DLL d. Perform Insertion and Deletion at Front of DLL e. Demonstrate how this DLL can be used as Double Ended Queue f. Exit</p></details>
+  <pre><code id="code-8">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+
+struct node
+{
+      char ssn[25],name[25],dept[10],designation[25];
+      int sal;
+      long int phone;
+      struct node *llink;
+      struct node *rlink;
+};
+typedef struct node* NODE;
+
+NODE first = NULL;
+int count=0;
+
+NODE create()
+{
+       NODE enode;
+       enode = (NODE)malloc(sizeof(struct node));
+       if( enode== NULL)
+       {
+              printf(&quot;\nRunning out of memory&quot;);
+              exit(0);
+        }
+        printf(&quot;\nEnter the ssn,Name,Department,Designation,Salary,PhoneNo of the employee:
+\n&quot;);
+      scanf(&quot;%s %s %s %s %d %ld&quot;, enode-&gt;ssn, enode-&gt;name, enode-&gt;dept, enode-
+&gt;designation, &amp;enode-&gt;sal, &amp;enode-&gt;phone);
+        enode-&gt;llink=NULL;
+        enode-&gt;rlink=NULL;
+        count++;
+        return enode;
+}
+
+NODE insertfront()
+{
+   NODE temp;
+   temp = create();
+   if(first == NULL)
+   {
+         return temp;
+    }
+    temp-&gt;rlink = first;
+    first-&gt;llink = temp;
+    return temp;
+}
+
+void display()
+{
+       NODE cur;
+       int nodeno=1;
+       cur = first;
+       if(cur == NULL)
+               printf(&quot;\nNo Contents to display in DLL&quot;);
+       while(cur!=NULL)
+      {
+     printf(&quot;\nENode:%d||SSN:%s|Name:%s|Department:%s|Designation:%s|Salary:%d|Phone
+no:%ld&quot;, nodeno, cur-&gt;ssn, cur-&gt;name,cur-&gt;dept, cur-&gt;designation, cur-&gt;sal, cur-&gt;phone);
+             cur = cur-&gt;rlink;
+              nodeno++;
+      }
+       printf(&quot;\nNo of employee nodes is %d&quot;,count);
+}
+
+NODE deletefront()
+{
+    NODE temp;
+    if(first == NULL)
+    {
+            printf(&quot;\nDoubly Linked List is empty&quot;);
+            return NULL;
+    }
+    if(first-&gt;rlink== NULL)
+   {
+           printf(&quot;\nThe employee node with the ssn:%s is deleted&quot;, first-&gt;ssn);
+          free(first);
+          count--;
+           return NULL;
+    }
+
+     temp = first;
+     first = first-&gt;rlink;
+     temp-&gt;rlink = NULL;
+     first-&gt;llink = NULL;
+     printf(&quot;\nThe employee node with the ssn:%s is deleted&quot;,temp-&gt;ssn);
+     free(temp);
+     count--;
+     return first;
+}
+
+NODE insertend()
+{
+    NODE cur, temp;
+    temp = create();
+
+      if(first == NULL)
+      {
+              return temp;
+      }
+     cur= first;
+     while(cur-&gt;rlink!=NULL)
+    {
+            cur = cur-&gt;rlink;
+     }
+
+     cur-&gt;rlink = temp;
+     temp-&gt;llink = cur;
+     return first;
+}
+
+NODE deleteend()
+{
+    NODE prev,cur;
+    if(first == NULL)
+   {
+          printf(&quot;\nDoubly Linked List is empty&quot;);
+          return NULL;
+   }
+
+    if(first-&gt;rlink == NULL)
+    {
+             printf(&quot;\nThe employee node with the ssn:%s is deleted&quot;,first-&gt;ssn);
+             free(first);
+             count--;
+             return NULL;
+    }
+
+        prev=NULL;
+        cur=first;
+
+        while(cur-&gt;rlink!=NULL)
+        {
+              prev=cur;
+              cur = cur-&gt;rlink;
+         }
+
+        cur-&gt;llink = NULL;
+        printf(&quot;\nThe employee node with the ssn:%s is deleted&quot;,cur-&gt;ssn);
+        free(cur);
+        prev-&gt;rlink = NULL;
+        count--;
+        return first;
+}
+
+void deqdemo()
+{
+    int ch;
+    while(1)
+   {
+         printf(&quot;\nDemo Double Ended Queue Operation&quot;);
+   printf(&quot;\n1:InsertQueueFront\n 2: DeleteQueueFront\n 3:InsertQueueRear\n
+4:DeleteQueueRear\n 5:DisplayStatus\n 6: Exit \n&quot;);
+         scanf(&quot;%d&quot;, &amp;ch);
+
+              switch(ch)
+             {
+                   case 1: first=insertfront();
+                           break;
+                  case 2: first=deletefront();
+                          break;
+                 case 3: first=insertend();
+                          break;
+                 case 4: first=deleteend();
+                         break;
+                  case 5: display();
+                          break;
+                 default : return;
+         }
+    }
+}
+
+void main()
+
+{
+    int ch,i,n;
+    while(1)
+    {
+       printf(&quot;\n\n~~~Menu~~~&quot;);
+       printf(&quot;\n1:Create DLL of Employee Nodes&quot;);
+       printf(&quot;\n2:DisplayStatus&quot;);
+       printf(&quot;\n3:InsertAtEnd&quot;);
+       printf(&quot;\n4:DeleteAtEnd&quot;);
+       printf(&quot;\n5:InsertAtFront&quot;);
+       printf(&quot;\n6:DeleteAtFront&quot;);
+        printf(&quot;\n7:Double Ended Queue Demo using DLL&quot;);
+        printf(&quot;\n8:Exit \n&quot;);
+        printf(&quot;\nPlease enter your choice: &quot;);
+       scanf(&quot;%d&quot;,&amp;ch);
+
+        switch(ch)
+        {
+         case 1 : printf(&quot;\nEnter the no of Employees: &quot;);
+               scanf(&quot;%d&quot;,&amp;n);
+               for(i=1;i&lt;=n;i++)
+               first = insertend();
+               break;
+
+        case 2: display();
+              break;
+
+         case 3: first = insertend();
+              break;
+
+         case 4: first = deleteend();
+              break;
+
+         case 5: first = insertfront();
+              break;
+
+         case 6: first = deletefront();
+             break;
+
+         case 7: deqdemo();
+              break;
+
+          case 8 : exit(0);
+        default: printf(&quot;\nPlease Enter the valid choice&quot;);
+        }
+    }
+
+}</code></pre>
+</section>
+<section class="card" data-search="singly circular linked list — polynomial demo double ended queue operation 1:insertqueuefront 2: deletequeuefront 3:insertqueuerear 4:deletequeuerear 5:displaystatus 6: exit 4 the employee node with the ssn:222 is deleted demo double ended queue operation 1:insertqueuefront 2: deletequeuefront 3:insertqueuerear 4:deletequeuerear 5:displaystatus 6: exit 2 doubly linked list is empty demo double ended queue operation 1:insertqueuefront 2: deletequeuefront 3:insertqueuerear 4:deletequeuerear 5:displaystatus 6: exit 6 ~~~menu~~~ 1:create dll of employee nodes 2:displaystatus 3:insertatend 4:deleteatend 5:insertatfront 59 data structures laboratory - bcsl305 6:deleteatfront 7:double ended queue demo using dll 8:exit please enter your choice: 8 60 data structures laboratory - bcsl305 9) develop a program in c for the following operationson singly circular linked list (scll) with header nodes a. represent and evaluate a polynomial p(x,y,z) = 6x2y2z-4yz5+3x3yz+2xy5z-2xyz3 b. find the sum of two polynomials poly1(x,y,z) and poly2(x,y,z) and store the result in polysum(x,y,z) support the program with appropriate functions for each of the above operations">
+  <div class="head"><h2><span class="num">9</span> Singly Circular Linked List — Polynomial</h2>
+  <button class="copy" data-copy="9">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">Demo Double Ended Queue Operation 1:InsertQueueFront 2: DeleteQueueFront 3:InsertQueueRear 4:DeleteQueueRear 5:DisplayStatus 6: Exit 4 The employee node with the ssn:222 is deleted Demo Double Ended Queue Operation 1:InsertQueueFront 2: DeleteQueueFront 3:InsertQueueRear 4:DeleteQueueRear 5:DisplayStatus 6: Exit 2 Doubly Linked List is empty Demo Double Ended Queue Operation 1:InsertQueueFront 2: DeleteQueueFront 3:InsertQueueRear 4:DeleteQueueRear 5:DisplayStatus 6: Exit 6 ~~~Menu~~~ 1:Create DLL of Employee Nodes 2:DisplayStatus 3:InsertAtEnd 4:DeleteAtEnd 5:InsertAtFront 59 DATA STRUCTURES LABORATORY - BCSL305 6:DeleteAtFront 7:Double Ended Queue Demo using DLL 8:Exit Please enter your choice: 8 60 DATA STRUCTURES LABORATORY - BCSL305 9) Develop a Program in C for the following operationson Singly Circular Linked List (SCLL) with header nodes a. Represent and Evaluate a Polynomial P(x,y,z) = 6x2y2z-4yz5+3x3yz+2xy5z-2xyz3 b. Find the sum of two polynomials POLY1(x,y,z) and POLY2(x,y,z) and store the result in POLYSUM(x,y,z) Support the program with appropriate functions for each of the above operations</p></details>
+  <pre><code id="code-9">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+#include&lt;math.h&gt;
+#define COMPARE(x, y)( (x == y) ? 0 : (x &gt; y) ? 1 : -1)
+
+struct node
+{
+         int coef;
+         int xexp, yexp, zexp;
+         struct node *link;
+};
+typedef struct node *NODE;
+
+NODE getnode()
+{
+     NODE x;
+     x = (NODE) malloc(sizeof(struct node));
+     if(x == NULL)
+     {
+             printf(&quot;Running out of memory \n&quot;);
+             return NULL;
+     }
+     return x;
+}
+
+NODE attach(int coef, int xexp, int yexp, int zexp, NODE head)
+{
+     NODE temp, cur;
+     temp = getnode();
+     temp-&gt;coef = coef;
+     temp-&gt;xexp = xexp;
+     temp-&gt;yexp = yexp;
+     temp-&gt;zexp = zexp;
+     cur = head-&gt;link;
+     while(cur-&gt;link != head)
+     {
+            cur = cur-&gt;link;
+
+       }
+       cur-&gt;link = temp;
+       temp-&gt;link = head;
+       return head;
+}
+
+NODE read_poly(NODE head)
+{
+     int i, j, coef, xexp, yexp, zexp, n;
+     printf(&quot;\nEnter the no of terms in the polynomial: &quot;);
+     scanf(&quot;%d&quot;, &amp;n);
+     for(i=1; i&lt;=n; i++)
+     {
+               printf(&quot;\n\tEnter the %d term: &quot;,i);
+               printf(&quot;\n\t\tCoef = &quot;);
+               scanf(&quot;%d&quot;, &amp;coef);
+               printf(&quot;\n\t\tEnter Pow(x) Pow(y) and Pow(z): &quot;);
+               scanf(&quot;%d&quot;, &amp;xexp);
+               scanf(&quot;%d&quot;, &amp;yexp);
+               scanf(&quot;%d&quot;, &amp;zexp);
+               head = attach(coef, xexp, yexp, zexp, head);
+     }
+       return head;
+}
+
+void display(NODE head)
+{
+       NODE temp;
+       if(head-&gt;link == head)
+       {
+               printf(&quot;\nPolynomial does not exist.&quot;);
+               return;
+       }
+       temp = head-&gt;link;
+
+       while(temp != head)
+       {
+               printf(&quot;%dx^%dy^%dz^%d&quot;, temp-&gt;coef, temp-&gt;xexp, temp-&gt;yexp, temp-
+&gt;zexp);
+               temp = temp-&gt;link;
+               if(temp != head)
+                       printf(&quot; + &quot;);
+       }
+}
+
+int poly_evaluate(NODE head)
+
+{
+        int x, y, z, sum = 0;
+        NODE poly;
+
+        printf(&quot;\nEnter the value of x,y and z: &quot;);
+        scanf(&quot;%d %d %d&quot;, &amp;x, &amp;y, &amp;z);
+
+       poly = head-&gt;link;
+       while(poly != head)
+       {
+               sum += poly-&gt;coef * pow(x,poly-&gt;xexp)* pow(y,poly-&gt;yexp) * pow(z,poly-
+&gt;zexp);
+               poly = poly-&gt;link;
+       }
+       return sum;
+}
+
+NODE poly_sum(NODE head1, NODE head2, NODE head3)
+{
+  NODE a, b;
+  int coef;
+  a = head1-&gt;link;
+  b = head2-&gt;link;
+
+    while(a!=head1 &amp;&amp; b!=head2)
+    {
+         while(1)
+         {
+                if(a-&gt;xexp == b-&gt;xexp &amp;&amp; a-&gt;yexp == b-&gt;yexp &amp;&amp; a-&gt;zexp == b-&gt;zexp)
+                {
+                         coef = a-&gt;coef + b-&gt;coef;
+                         head3 = attach(coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp, head3);
+                         a = a-&gt;link;
+                         b = b-&gt;link;
+                         break;
+                } //if ends here
+                if(a-&gt;xexp!=0 || b-&gt;xexp!=0)
+                {
+                         switch(COMPARE(a-&gt;xexp, b-&gt;xexp))
+                         {
+                          case -1 : head3 = attach(b-&gt;coef, b-&gt;xexp, b-&gt;yexp, b-&gt;zexp, head3);
+                                    b = b-&gt;link;
+                                    break;
+
+                        case 0 :   if(a-&gt;yexp &gt; b-&gt;yexp)
+                                   {
+
+                                head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
+head3);
+                                a = a-&gt;link;
+                                break;
+                            }
+                            else if(a-&gt;yexp &lt; b-&gt;yexp)
+                            {
+                                  head3 = attach(b-&gt;coef, b-&gt;xexp, b-&gt;yexp, b-&gt;zexp,
+head3);
+                                 b = b-&gt;link;
+                                 break;
+                            }
+                           else if(a-&gt;zexp &gt; b-&gt;zexp)
+                           {
+                                 head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
+head3);
+                                a = a-&gt;link;
+                                break;
+                           }
+                           else if(a-&gt;zexp &lt; b-&gt;zexp)
+                          {
+                                 head3 = attach(b-&gt;coef, b-&gt;xexp, b-&gt;yexp, b-&gt;zexp,
+head3);
+                                b = b-&gt;link;
+                                break;
+                             }
+                   case 1 : head3 = attach(a-&gt;coef,a-&gt;xexp,a-&gt;yexp,a-&gt;zexp,head3);
+                              a = a-&gt;link;
+                              break;
+                   } //switch ends here
+                   break;
+          } //if ends here
+          if(a-&gt;yexp!=0 || b-&gt;yexp!=0)
+          {
+                   switch(COMPARE(a-&gt;yexp, b-&gt;yexp))
+                   {
+                       case -1 : head3 = attach(b-&gt;coef, b-&gt;xexp, b-&gt;yexp, b-&gt;zexp, head3);
+                                  b = b-&gt;link;
+                                  break;
+                        case 0 : if(a-&gt;zexp &gt; b-&gt;zexp)
+                                  {
+                                       head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
+head3);
+                                    a = a-&gt;link;
+                                    break;
+                                }
+
+                                           else if(a-&gt;zexp &lt; b-&gt;zexp)
+                                           {
+                                              head3 = attach(b-&gt;coef, b-&gt;xexp, b-&gt;yexp, b-&gt;zexp,
+head3);
+                                              b = b-&gt;link;
+                                              break;
+                                           }
+                           case 1 :        head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
+head3);
+                                           a = a-&gt;link;
+                                           break;
+                       }
+                       break;
+                }
+                if(a-&gt;zexp!=0 || b-&gt;zexp!=0)
+                {
+                        switch(COMPARE(a-&gt;zexp,b-&gt;zexp))
+                        {
+                               case -1 : head3 = attach(b-&gt;coef,b-&gt;xexp,b-&gt;yexp,b-
+&gt;zexp,head3);
+                                             b = b-&gt;link;
+                                             break;
+                                case 1 :     head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
+head3);
+                                             a = a-&gt;link;
+                                             break;
+                       }
+                       break;
+                }
+          }
+    }
+    while(a!= head1)
+    {
+          head3 = attach(a-&gt;coef,a-&gt;xexp,a-&gt;yexp,a-&gt;zexp,head3);
+         a = a-&gt;link;
+    }
+    while(b!= head2)
+    {
+         head3 = attach(b-&gt;coef,b-&gt;xexp,b-&gt;yexp,b-&gt;zexp,head3);
+         b = b-&gt;link;
+    }
+    return head3;
+}
+
+void main()
+{
+  NODE head, head1, head2, head3;
+  int res, ch;
+  head = getnode(); /* For polynomial evalaution */
+  head1 = getnode(); /* To hold POLY1 */
+  head2 = getnode(); /* To hold POLY2 */
+  head3 = getnode(); /* To hold POLYSUM */
+
+ head-&gt;link=head;
+ head1-&gt;link=head1;
+ head2-&gt;link=head2;
+ head3-&gt;link= head3;
+
+ while(1)
+ {
+    printf(&quot;\n~~~Menu~~~&quot;);
+    printf(&quot;\n1.Represent and Evaluate a Polynomial P(x,y,z)&quot;);
+    printf(&quot;\n2.Find the sum of two polynomials POLY1(x,y,z)&quot;);
+    printf(&quot;\nEnter your choice:&quot;);
+    scanf(&quot;%d&quot;,&amp;ch);
+    switch(ch)
+    {
+       case 1:        printf(&quot;\n~~~~Polynomial evaluation P(x,y,z)~~~\n&quot;);
+                      head = read_poly(head);
+                      printf(&quot;\nRepresentation of Polynomial for evaluation: \n&quot;);
+                      display(head);
+                      res = poly_evaluate(head);
+                      printf(&quot;\nResult of polynomial evaluation is : %d \n&quot;, res);
+                      break;
+
+       case 2:         printf(&quot;\nEnter the POLY1(x,y,z): \n&quot;);
+                       head1 = read_poly(head1);
+                       printf(&quot;\nPolynomial 1 is: \n&quot;);
+                       display(head1);
+
+                       printf(&quot;\nEnter the POLY2(x,y,z): \n&quot;);
+                       head2 = read_poly(head2);
+                       printf(&quot;\nPolynomial 2 is: \n&quot;);
+                       display(head2);
+
+                       printf(&quot;\nPolynomial addition result: \n&quot;);
+                       head3 = poly_sum(head1,head2,head3);
+
+                      display(head3);
+                      break;
+            case 3:   exit(0);
+        }
+    }
+}</code></pre>
+</section>
+<section class="card" data-search="binary search tree (bst) 2. find the sum of two polynomials poly1(x,y,z) and poly2(x,y,z) enter your choice: 2 enter the poly1(x,y,z): enter the no of terms in the polynomial: 5 enter the 1 term: coef = 6 67 data structures laboratory - bcsl305 enter pow(x) pow(y) and pow(z): 4 4 4 enter the 2 term: coef = 3 enter pow(x) pow(y) and pow(z): 4 3 1 enter the 3 term: coef = 5 enter pow(x) pow(y) and pow(z): 0 1 1 enter the 4 term: coef = 10 enter pow(x) pow(y) and pow(z): 0 1 0 enter the 5 term: coef = 5 enter pow(x) pow(y) and pow(z): 0 0 0 polynomial 1 is: 6x^4y^4z^4 + 3x^4y^3z^1 + 5x^0y^1z^1 + 10x^0y^1z^0 + 5x^0y^0z^0 enter the poly2(x,y,z): enter the no of terms in the polynomial: 5 enter the 1 term: coef = 8 enter pow(x) pow(y) and pow(z): 4 4 4 enter the 2 term: coef = 4 enter pow(x) pow(y) and pow(z): 4 2 1 enter the 3 term: coef = 30 enter pow(x) pow(y) and pow(z): 0 1 0 enter the 4 term: coef = 20 enter pow(x) pow(y) and pow(z): 0 0 1 enter the 5 term: coef = 3 enter pow(x) pow(y) and pow(z): 0 0 0 polynomial 2 is: 8x^4y^4z^4 + 4x^4y^2z^1 + 30x^0y^1z^0 + 20x^0y^0z^1 + 3x^0y^0z^0 polynomial addition result: 14x^4y^4z^4 + 3x^4y^3z^1 + 4x^4y^2z^1 + 5x^0y^1z^1 + 40x^0y^1z^0 + 20x^0y^0z^1 + 8x^0y^0z^0 ~~~menu~~~ 1. represent and evaluate a polynomial p(x,y,z) 2. find the sum of two polynomials poly1(x,y,z) and poly2(x,y,z) enter your choice:3 68 data structures laboratory - bcsl305 10) develop a menu driven program in c for the following operations on binary search tree (bst) of integers . a. create a bst of n integers: 6, 9, 5, 2, 8, 15, 24, 14, 7, 8, 5, 2 b. traverse the bst in inorder, preorder and post order c. search the bst for a given element (key) and report the appropriate message d. exit">
+  <div class="head"><h2><span class="num">10</span> Binary Search Tree (BST)</h2>
+  <button class="copy" data-copy="10">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">2. Find the sum of two polynomials POLY1(x,y,z) and POLY2(x,y,z) Enter your choice: 2 Enter the POLY1(x,y,z): Enter the no of terms in the polynomial: 5 Enter the 1 term: Coef = 6 67 DATA STRUCTURES LABORATORY - BCSL305 Enter Pow(x) Pow(y) and Pow(z): 4 4 4 Enter the 2 term: Coef = 3 Enter Pow(x) Pow(y) and Pow(z): 4 3 1 Enter the 3 term: Coef = 5 Enter Pow(x) Pow(y) and Pow(z): 0 1 1 Enter the 4 term: Coef = 10 Enter Pow(x) Pow(y) and Pow(z): 0 1 0 Enter the 5 term: Coef = 5 Enter Pow(x) Pow(y) and Pow(z): 0 0 0 Polynomial 1 is: 6x^4y^4z^4 + 3x^4y^3z^1 + 5x^0y^1z^1 + 10x^0y^1z^0 + 5x^0y^0z^0 Enter the POLY2(x,y,z): Enter the no of terms in the polynomial: 5 Enter the 1 term: Coef = 8 Enter Pow(x) Pow(y) and Pow(z): 4 4 4 Enter the 2 term: Coef = 4 Enter Pow(x) Pow(y) and Pow(z): 4 2 1 Enter the 3 term: Coef = 30 Enter Pow(x) Pow(y) and Pow(z): 0 1 0 Enter the 4 term: Coef = 20 Enter Pow(x) Pow(y) and Pow(z): 0 0 1 Enter the 5 term: Coef = 3 Enter Pow(x) Pow(y) and Pow(z): 0 0 0 Polynomial 2 is: 8x^4y^4z^4 + 4x^4y^2z^1 + 30x^0y^1z^0 + 20x^0y^0z^1 + 3x^0y^0z^0 Polynomial addition result: 14x^4y^4z^4 + 3x^4y^3z^1 + 4x^4y^2z^1 + 5x^0y^1z^1 + 40x^0y^1z^0 + 20x^0y^0z^1 + 8x^0y^0z^0 ~~~Menu~~~ 1. Represent and Evaluate a Polynomial P(x,y,z) 2. Find the sum of two polynomials POLY1(x,y,z) and POLY2(x,y,z) Enter your choice:3 68 DATA STRUCTURES LABORATORY - BCSL305 10) Develop a menu driven Program in C for the following operations on Binary Search Tree (BST) of Integers . a. Create a BST of N Integers: 6, 9, 5, 2, 8, 15, 24, 14, 7, 8, 5, 2 b. Traverse the BST in Inorder, Preorder and Post Order c. Search the BST for a given element (KEY) and report the appropriate message d. Exit</p></details>
+  <pre><code id="code-10">#include&lt;stdio.h&gt;
+       #include&lt;stdlib.h&gt;
+struct BST
+{
+        int data;
+        struct BST *lchild;
+        struct BST *rchild;
+};
+typedef struct BST * NODE;
+
+NODE create()
+{
+     NODE temp;
+     temp = (NODE) malloc(sizeof(struct BST));
+     printf(&quot;\nEnter The value: &quot;);
+     scanf(&quot;%d&quot;, &amp;temp-&gt;data);
+
+       temp-&gt;lchild = NULL;
+       temp-&gt;rchild = NULL;
+       return temp;
+}
+
+void insert(NODE root, NODE newnode);
+void inorder(NODE root);
+void preorder(NODE root);
+void postorder(NODE root);
+void search(NODE root);
+
+void insert(NODE root, NODE newnode)
+{
+   /*Note: if newnode-&gt;data == root-&gt;data it will be skipped. No duplicate nodes are allowed
+*/
+
+       if (newnode-&gt;data &lt; root-&gt;data)
+       {
+
+               if (root-&gt;lchild == NULL)
+                        root-&gt;lchild = newnode;
+               else
+                        insert(root-&gt;lchild, newnode);
+       }
+       if (newnode-&gt;data &gt; root-&gt;data)
+       {
+              if (root-&gt;rchild == NULL)
+                       root-&gt;rchild = newnode;
+              else
+                       insert(root-&gt;rchild, newnode);
+       }
+}
+
+void search(NODE root)
+{
+       int key;
+       NODE cur;
+       if(root == NULL)
+       {
+               printf(&quot;\nBST is empty.&quot;);
+               return;
+                                                                    }
+       printf(&quot;\nEnter Element to be searched: &quot;);
+       scanf(&quot;%d&quot;, &amp;key);
+       cur = root;
+       while (cur != NULL)
+       {
+               if (cur-&gt;data == key)
+               {
+                       printf(&quot;\nKey element is present in BST&quot;);
+                       return;
+               }
+               if (key &lt; cur-&gt;data)
+                       cur = cur-&gt;lchild;
+               else
+                       cur = cur-&gt;rchild;
+       }
+       printf(&quot;\nKey element is not found in the BST&quot;);
+}
+
+void inorder(NODE root)
+{
+       if(root != NULL)
+       {
+
+               inorder(root-&gt;lchild);
+               printf(&quot;%d &quot;, root-&gt;data);
+               inorder(root-&gt;rchild);
+       }
+}
+
+void preorder(NODE root)
+{
+       if (root != NULL)
+       {
+                printf(&quot;%d &quot;, root-&gt;data);
+                preorder(root-&gt;lchild);
+                preorder(root-&gt;rchild);
+       }
+}
+
+void postorder(NODE root)
+{
+       if (root != NULL)
+       {
+                postorder(root-&gt;lchild);
+                postorder(root-&gt;rchild);
+                printf(&quot;%d &quot;, root-&gt;data);
+       }
+}
+
+void main()
+{
+      int ch, key, val, i, n;
+      NODE root = NULL, newnode;
+      while(1)
+      {
+               printf(&quot;\n~~~~BST MENU~~~~&quot;);
+               printf(&quot;\n1.Create a BST&quot;);
+               printf(&quot;\n2.Search&quot;);
+               printf(&quot;\n3.BST Traversals: &quot;);
+               printf(&quot;\n4.Exit&quot;);
+               printf(&quot;\nEnter your choice: &quot;);
+               scanf(&quot;%d&quot;, &amp;ch);
+               switch(ch)
+               {
+                        case 1:
+                         printf(&quot;\nEnter the number of elements: &quot;);
+           scanf(&quot;%d&quot;, &amp;n);
+           for(i=1;i&lt;=n;i++)
+
+           {
+               newnode = create();
+               if (root == NULL)
+               root = newnode;
+               else
+               insert(root, newnode);
+           }
+           break;
+
+           case 2:if (root == NULL)
+           printf(&quot;\nTree Is Not Created&quot;);
+           else
+           {
+                printf(&quot;\nThe Preorder display : &quot;);
+                preorder(root);
+                printf(&quot;\nThe Inorder display : &quot;);
+                inorder(root);
+                printf(&quot;\nThe Postorder display : &quot;);
+                postorder(root);
+                                       }
+
+               break;
+               case 3:       search(root);
+                break;
+
+               case 4:   exit(0);
+                }
+       }
+}</code></pre>
+</section>
+<section class="card" data-search="graph of cities — dfs/bfs 1.create a bst 2.search 3. bst traversals: 4. exit enter your choice: 1 enter the number of elements: 12 enter the value: 6 enter the value: 9 enter the value: 5 enter the value: 2 enter the value: 8 72 data structures laboratory - bcsl305 enter the value: 15 enter the value: 24 enter the value: 14 enter the value: 7 enter the value: 8 enter the value: 5 enter the value: 2 ~~~~bst menu~~~~ 1.create a bst 2.search 3.bst traversals: 4.exit enter your choice: 3 the preorder display: 6 5 2 9 8 7 15 14 24 the inorder display: 2 5 6 7 8 9 14 15 24 the postorder display: 2 5 7 8 14 24 15 9 6 ~~~~bst menu~~~~ 1.create a bst 2.search 3.bst traversals: 4.exit enter your choice: 2 enter element to be searched: 66 key element is not found in the bst ~~~~bst menu~~~~ 1.create a bst 2.search 3.bst traversals: 4.exit enter your choice: 2 enter element to be searched: 14 key element is present in bst ~~~~bst menu~~~~ 1.create a bst 2.search 3.bst traversals: 4.exit enter your choice: 4 73 data structures laboratory - bcsl305 11) develop a program in c for the following operations on graph(g) of cities a. create a graph of n cities using adjacency matrix. b. print all the nodes reachable from a given starting node in a digraph using dfs/bfs method">
+  <div class="head"><h2><span class="num">11</span> Graph of Cities — DFS/BFS</h2>
+  <button class="copy" data-copy="11">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">1.Create a BST 2.Search 3. BST Traversals: 4. Exit Enter your choice: 1 Enter the number of elements: 12 Enter The value: 6 Enter The value: 9 Enter The value: 5 Enter The value: 2 Enter The value: 8 72 DATA STRUCTURES LABORATORY - BCSL305 Enter The value: 15 Enter The value: 24 Enter The value: 14 Enter The value: 7 Enter The value: 8 Enter The value: 5 Enter The value: 2 ~~~~BST MENU~~~~ 1.Create a BST 2.Search 3.BST Traversals: 4.Exit Enter your choice: 3 The Preorder display: 6 5 2 9 8 7 15 14 24 The Inorder display: 2 5 6 7 8 9 14 15 24 The Postorder display: 2 5 7 8 14 24 15 9 6 ~~~~BST MENU~~~~ 1.Create a BST 2.Search 3.BST Traversals: 4.Exit Enter your choice: 2 Enter Element to be searched: 66 Key element is not found in the BST ~~~~BST MENU~~~~ 1.Create a BST 2.Search 3.BST Traversals: 4.Exit Enter your choice: 2 Enter Element to be searched: 14 Key element is present in BST ~~~~BST MENU~~~~ 1.Create a BST 2.Search 3.BST Traversals: 4.Exit Enter your choice: 4 73 DATA STRUCTURES LABORATORY - BCSL305 11) Develop a Program in C for the following operations on Graph(G) of Cities a. Create a Graph of N cities using Adjacency Matrix. b. Print all the nodes reachable from a given starting node in a digraph using DFS/BFS method</p></details>
+  <pre><code id="code-11">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+
+int a[50][50], n, visited[50];
+int q[20], front = -1,rear = -1;
+int s[20], top = -1, count=0;
+
+void bfs(int v)
+{
+      int i, cur;
+      visited[v] = 1;
+      q[++rear] = v;
+      while(front!=rear)
+     {
+            cur = q[++front];
+            for(i=1;i&lt;=n;i++)
+           {
+                  if((a[cur][i]==1)&amp;&amp;(visited[i]==0))
+                 {
+                         q[++rear] = i;
+                          visited[i] = 1;
+                          printf(&quot;%d &quot;, i);
+                  }
+           }
+     }
+}
+
+void dfs(int v)
+{
+      int i;
+      visited[v]=1;
+      s[++top] = v;
+      for(i=1;i&lt;=n;i++)
+     {
+             if(a[v][i] == 1&amp;&amp; visited[i] == 0 )
+             {
+                    printf(&quot;%d &quot;, i);
+                    dfs(i);
+              }
+      }
+}
+
+int main()
+{
+
+       int ch, start, i,j;
+       printf(&quot;\nEnter the number of vertices in graph: &quot;);
+       scanf(&quot;%d&quot;,&amp;n);
+       printf(&quot;\nEnter the adjacency matrix:\n&quot;);
+       for(i=1; i&lt;=n; i++)
+       {
+            for(j=1;j&lt;=n;j++)
+                  scanf(&quot;%d&quot;,&amp;a[i][j]);
+        }
+
+    for(i=1;i&lt;=n;i++)
+         visited[i]=0;
+    printf(&quot;\nEnter the starting vertex: &quot;);
+    scanf(&quot;%d&quot;,&amp;start);
+
+      printf(&quot;\n==&gt;1. BFS: Print all nodes reachable from a given starting node&quot;);
+      printf(&quot;\n==&gt;2. DFS: Print all nodes reachable from a given starting node&quot;);
+      printf(&quot;\n==&gt;3:Exit&quot;);
+      printf(&quot;\nEnter your choice: &quot;);
+      scanf(&quot;%d&quot;, &amp;ch);
+      switch(ch)
+      {
+         case 1: printf(&quot;\nNodes reachable from starting vertex %d are: &quot;, start);
+              bfs(start);
+              for(i=1;i&lt;=n;i++)
+              {
+                 if(visited[i]==0)
+                    printf(&quot;\nThe vertex that is not reachable is %d&quot; ,i);
+              }
+              break;
+
+           case 2: printf(&quot;\nNodes reachable from starting vertex %d are:\n&quot;,start);
+                dfs(start);
+                break;
+          case 3: exit(0);
+          default: printf(&quot;\nPlease enter valid choice:&quot;);
+      }
+}</code></pre>
+</section>
+<section class="card" data-search="hashing — linear probing enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~menu~~~~ ==&gt;1. bfs: print all nodes reachable from a given starting node ==&gt;2. dfs: print all nodes reachable from a given starting node ==&gt;3:exit enter your choice: 1 enter the starting vertex: 1 nodes reachable from starting vertex 1 are: 2 4 3 case 2: enter the number of vertices in graph: 4 enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~menu~~~~ ==&gt;1. bfs: print all nodes reachable from a given starting node ==&gt;2. dfs: print all nodes reachable from a given starting node ==&gt;3:exit enter your choice: 1 enter the starting vertex: 2 nodes reachable from starting vertex 2 are: 3 4 the vertex that is not reachable is 1 case 3: enter the number of vertices in graph: 4 enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~menu~~~~ ==&gt;1. bfs: print all nodes reachable from a given starting node ==&gt;2. dfs: print all nodes reachable from a given starting node ==&gt;3:exit enter your choice: 2 76 data structures laboratory - bcsl305 enter the starting vertex: 1 nodes reachable from starting vertex 1 are: 2 3 4 case 4: enter the number of vertices in graph: 4 enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~menu~~~~ ==&gt;1. bfs: print all nodes reachable from a given starting node ==&gt;2. dfs: print all nodes reachable from a given starting node ==&gt;3:exit enter your choice: 2 enter the starting vertex: 2 nodes reachable from starting vertex 2 are: 77 data structures laboratory - bcsl305 12) given a file of n employee records with a set k of keys (4-digit) which uniquely determine the records in file f. assume that file f is maintained in memory by a hash table (ht) of m memory locations with l as the set of memory addresses (2-digit) of locations in ht. let the keys in k and addresses in l are integers. develop a program in c that uses hash function h: k →l as h(k)=k mod m (remainder method), and implement hashing technique to map a given key k to the address space l. resolve the collision (if any) using linear probing.">
+  <div class="head"><h2><span class="num">12</span> Hashing — Linear Probing</h2>
+  <button class="copy" data-copy="12">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">Enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~Menu~~~~ ==&gt;1. BFS: Print all nodes reachable from a given starting node ==&gt;2. DFS: Print all nodes reachable from a given starting node ==&gt;3:Exit Enter your choice: 1 Enter the starting vertex: 1 Nodes reachable from starting vertex 1 are: 2 4 3 Case 2: Enter the number of vertices in graph: 4 Enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~Menu~~~~ ==&gt;1. BFS: Print all nodes reachable from a given starting node ==&gt;2. DFS: Print all nodes reachable from a given starting node ==&gt;3:Exit Enter your choice: 1 Enter the starting vertex: 2 Nodes reachable from starting vertex 2 are: 3 4 The vertex that is not reachable is 1 Case 3: Enter the number of vertices in graph: 4 Enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~Menu~~~~ ==&gt;1. BFS: Print all nodes reachable from a given starting node ==&gt;2. DFS: Print all nodes reachable from a given starting node ==&gt;3:Exit Enter your choice: 2 76 DATA STRUCTURES LABORATORY - BCSL305 Enter the starting vertex: 1 Nodes reachable from starting vertex 1 are: 2 3 4 Case 4: Enter the number of vertices in graph: 4 Enter the adjacency matrix: 0 1 0 1 0 0 1 0 0 0 0 1 0 0 0 0 ~~~Menu~~~~ ==&gt;1. BFS: Print all nodes reachable from a given starting node ==&gt;2. DFS: Print all nodes reachable from a given starting node ==&gt;3:Exit Enter your choice: 2 Enter the starting vertex: 2 Nodes reachable from starting vertex 2 are: 77 DATA STRUCTURES LABORATORY - BCSL305 12) Given a File of N employee records with a set K of Keys (4-digit) which uniquely determine the records in file F. Assume that file F is maintained in memory by a Hash Table (HT) of m memory locations with L as the set of memory addresses (2-digit) of locations in HT. Let the keys in K and addresses in L are Integers. Develop a Program in C that uses Hash function H: K →L as H(K)=K mod m (remainder method), and implement hashing technique to map a given key K to the address space L. Resolve the collision (if any) using linear probing.</p></details>
+  <pre><code id="code-12">#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+
+int key[20],n,m;
+int *ht,index;
+int count = 0;
+
+void insert(int key)
+{
+        index = key % m;
+        while(ht[index] != -1)
+        {
+                 index = (index+1)%m;
+        }
+        ht[index] = key;
+        count++;
+ }
+
+void display()
+{
+       int i;
+       if(count == 0)
+      {
+                printf(&quot;\nHash Table is empty&quot;);
+                return;
+       }
+
+      printf(&quot;\nHash Table contents are:\n &quot;);
+      for(i=0; i&lt;m; i++)
+             printf(&quot;\n T[%d] --&gt; %d &quot;, i, ht[i]);
+}
+
+void main()
+{
+     int i;
+     printf(&quot;\nEnter the number of employee records (N) : &quot;);
+     scanf(&quot;%d&quot;, &amp;n);
+
+     printf(&quot;\nEnter the two digit memory locations (m) for hash table: &quot;);
+     scanf(&quot;%d&quot;, &amp;m);
+
+     ht = (int *)malloc(m*sizeof(int));
+     for(i=0; i&lt;m; i++)
+             ht[i] = -1;
+
+     printf(&quot;\nEnter the four digit key values (K) for N Employee Records:\n &quot;);
+     for(i=0; i&lt;n; i++)
+            scanf(&quot;%d&quot;, &amp;key[i]);
+
+     for(i=0;i&lt;n;i++)
+    {
+           if(count == m)
+           {
+               printf(&quot;\n~~~Hash table is full. Cannot insert the record %d
+key~~~&quot;,i+1);
+               break;
+           }
+           insert(key[i]);
+  }
+
+       //Displaying Keys inserted into hash table
+        display();
+}</code></pre>
+</section>
+<p class="muted">Open this page on any device to copy the programs.</p>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.onclick=async()=>{
+    const code=document.getElementById('code-'+btn.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(code);btn.textContent='✅ Copied!'}
+    catch(e){
+      const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();btn.textContent='✅ Copied!';
+    }
+    setTimeout(()=>btn.textContent='📋 Copy',1600);
+  };
+});
+const search=document.getElementById('search');
+search.oninput=()=>{
+  const q=search.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none');
+};
+// Smooth dynamic background (scroll only).
+(function(){let targetY=0,currentY=0,raf=null;
+function onScroll(){const max=Math.max(document.documentElement.scrollHeight-innerHeight,1);targetY=-(scrollY/max)*70;if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){currentY+=(targetY-currentY)*0.045;if(Math.abs(targetY-currentY)<0.05){currentY=targetY;raf=null}else raf=requestAnimationFrame(loop);
+document.body.style.setProperty('--bgy',currentY.toFixed(1)+'px');document.body.style.setProperty('--bgx',(currentY*-0.25).toFixed(1)+'px')}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',onScroll,{passive:true});onScroll()}
+})();
+</script></body></html>
