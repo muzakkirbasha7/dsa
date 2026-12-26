@@ -296,8 +296,10 @@ int priority(char x)
       return 0;
    if(x == &#x27;+&#x27; || x == &#x27;-&#x27;)
       return 1;
-   if(x == &#x27;*&#x27; || x == &#x27;/&#x27;)
+   if(x == &#x27;*&#x27; || x == &#x27;/&#x27; || x == &#x27;%&#x27;)
       return 2;
+   if(x == &#x27;^&#x27;)
+      return 3;
    return 0;
 }
 
@@ -324,7 +326,7 @@ int main()
           }
           else
           {
-             while(priority(stack[top]) &gt;= priority(*e))
+             while(top != -1 &amp;&amp; priority(stack[top]) &gt;= priority(*e))
                 printf(&quot;%c &quot;,pop());
              push(*e);
           }
@@ -486,7 +488,7 @@ void main()
                   switch(ch)
                  {
                              case 1:     printf(&quot;\n\nEnter the element to be inserted: &quot;);
-                                         scanf(&quot;%c&quot;, &amp;item);
+                                         scanf(&quot; %c&quot;, &amp;item);
                                          insert(item);
                                          break;
 
@@ -679,8 +681,7 @@ void display()
   cur = start;
   while(cur!=NULL)
   {
-    printf(&quot;\n||%d|| USN:%s| Name:%s| Branch:%s| Sem:%d| Ph:%ld|&quot;,num,cur-&gt;usn, cur-
-&gt;name,cur-&gt;branch, cur-&gt;sem,cur-&gt;phone);
+    printf(&quot;\n||%d|| USN:%s| Name:%s| Branch:%s| Sem:%d| Ph:%ld|&quot;,num,cur-&gt;usn, cur-&gt;name,cur-&gt;branch, cur-&gt;sem,cur-&gt;phone);
     cur = cur-&gt;link;
     num++;
   }
@@ -776,10 +777,8 @@ NODE create()
               printf(&quot;\nRunning out of memory&quot;);
               exit(0);
         }
-        printf(&quot;\nEnter the ssn,Name,Department,Designation,Salary,PhoneNo of the employee:
-\n&quot;);
-      scanf(&quot;%s %s %s %s %d %ld&quot;, enode-&gt;ssn, enode-&gt;name, enode-&gt;dept, enode-
-&gt;designation, &amp;enode-&gt;sal, &amp;enode-&gt;phone);
+        printf(&quot;\nEnter the ssn,Name,Department,Designation,Salary,PhoneNo of the employee:\n&quot;);
+      scanf(&quot;%s %s %s %s %d %ld&quot;, enode-&gt;ssn, enode-&gt;name, enode-&gt;dept, enode-&gt;designation, &amp;enode-&gt;sal, &amp;enode-&gt;phone);
         enode-&gt;llink=NULL;
         enode-&gt;rlink=NULL;
         count++;
@@ -808,8 +807,7 @@ void display()
                printf(&quot;\nNo Contents to display in DLL&quot;);
        while(cur!=NULL)
       {
-     printf(&quot;\nENode:%d||SSN:%s|Name:%s|Department:%s|Designation:%s|Salary:%d|Phone
-no:%ld&quot;, nodeno, cur-&gt;ssn, cur-&gt;name,cur-&gt;dept, cur-&gt;designation, cur-&gt;sal, cur-&gt;phone);
+     printf(&quot;\nENode:%d||SSN:%s|Name:%s|Department:%s|Designation:%s|Salary:%d|Phoneno:%ld&quot;, nodeno, cur-&gt;ssn, cur-&gt;name,cur-&gt;dept, cur-&gt;designation, cur-&gt;sal, cur-&gt;phone);
              cur = cur-&gt;rlink;
               nodeno++;
       }
@@ -902,8 +900,7 @@ void deqdemo()
     while(1)
    {
          printf(&quot;\nDemo Double Ended Queue Operation&quot;);
-   printf(&quot;\n1:InsertQueueFront\n 2: DeleteQueueFront\n 3:InsertQueueRear\n
-4:DeleteQueueRear\n 5:DisplayStatus\n 6: Exit \n&quot;);
+   printf(&quot;\n1:InsertQueueFront\n 2: DeleteQueueFront\n 3:InsertQueueRear\n 4:DeleteQueueRear\n 5:DisplayStatus\n 6: Exit \n&quot;);
          scanf(&quot;%d&quot;, &amp;ch);
 
               switch(ch)
@@ -1053,8 +1050,7 @@ void display(NODE head)
 
        while(temp != head)
        {
-               printf(&quot;%dx^%dy^%dz^%d&quot;, temp-&gt;coef, temp-&gt;xexp, temp-&gt;yexp, temp-
-&gt;zexp);
+               printf(&quot;%dx^%dy^%dz^%d&quot;, temp-&gt;coef, temp-&gt;xexp, temp-&gt;yexp, temp-&gt;zexp);
                temp = temp-&gt;link;
                if(temp != head)
                        printf(&quot; + &quot;);
@@ -1073,8 +1069,7 @@ int poly_evaluate(NODE head)
        poly = head-&gt;link;
        while(poly != head)
        {
-               sum += poly-&gt;coef * pow(x,poly-&gt;xexp)* pow(y,poly-&gt;yexp) * pow(z,poly-
-&gt;zexp);
+               sum += poly-&gt;coef * pow(x,poly-&gt;xexp)* pow(y,poly-&gt;yexp) * pow(z,poly-&gt;zexp);
                poly = poly-&gt;link;
        }
        return sum;
@@ -1175,8 +1170,7 @@ head3);
                 {
                         switch(COMPARE(a-&gt;zexp,b-&gt;zexp))
                         {
-                               case -1 : head3 = attach(b-&gt;coef,b-&gt;xexp,b-&gt;yexp,b-
-&gt;zexp,head3);
+                               case -1 : head3 = attach(b-&gt;coef,b-&gt;xexp,b-&gt;yexp,b-&gt;zexp,head3);
                                              b = b-&gt;link;
                                              break;
                                 case 1 :     head3 = attach(a-&gt;coef, a-&gt;xexp, a-&gt;yexp, a-&gt;zexp,
@@ -1393,7 +1387,7 @@ void main()
            }
            break;
 
-           case 2:if (root == NULL)
+           case 3:if (root == NULL)
            printf(&quot;\nTree Is Not Created&quot;);
            else
            {
@@ -1406,7 +1400,7 @@ void main()
                                        }
 
                break;
-               case 3:       search(root);
+               case 2:       search(root);
                 break;
 
                case 4:   exit(0);
@@ -1559,8 +1553,7 @@ void main()
     {
            if(count == m)
            {
-               printf(&quot;\n~~~Hash table is full. Cannot insert the record %d
-key~~~&quot;,i+1);
+               printf(&quot;\n~~~Hash table is full. Cannot insert the record %d key~~~&quot;,i+1);
                break;
            }
            insert(key[i]);
