@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DS Lab Programs — BCSL305</title>
-<meta name="description" content="All 12 Data Structures Lab (BCSL305) C programs with one-tap copy.">
+<meta name="description" content="All 12 Data Structures Lab (BCSL305) C programs, with 5A and 5B separate, and one-tap copy.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0f172a,#1e1b4b);color:#e2e8f0;min-height:100vh;padding:18px;--bgx:0px;--bgy:0px}
 body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#818cf866,transparent 35%),radial-gradient(circle at 85% 15%,#38bdf844,transparent 30%),radial-gradient(circle at 80% 90%,#818cf855,transparent 35%);transform:translate3d(var(--bgx),var(--bgy),0)}
@@ -19,7 +19,7 @@ code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px;line-hei
 .muted{color:#94a3b8;text-align:center}
 </style></head><body><main>
 <h1>💻 DS Lab Programs</h1>
-<p class="sub">Data Structures Laboratory (BCSL305) — all 12 C programs. Tap Copy on any program.</p>
+<p class="sub">Data Structures Laboratory (BCSL305) — all 12 C programs (5A and 5B separate). Tap Copy on any program.</p>
 <input id="search" placeholder="🔍 Search programs... e.g. stack, linked list, graph">
 
 <section class="card" data-search="calendar — dynamic array of structures contents 13 sample programs and 81 viva questions data structures laboratory - bcsl305 1) develop a program in c for the following: a) declare a calendar as an array of 7 elements (a dynamically created array) to represent 7 days of a week. each element of the array is a structure having three fields. the first field is the name of the day (a dynamically allocated string), the second field is the date of the day (a integer), the third field is the description of the activity for a particular day (a dynamically allocated string). b) write functions create(), read() and display(); to create the calendar, to read the data from the keyboard and to print weeks activity details report on screen.">
@@ -335,134 +335,13 @@ int main()
          printf(&quot;%c &quot;,pop());
        }return 0;
 
-   }
-                                           (OR)
- #include&lt;stdio.h&gt;
-
-#include&lt;stdlib.h&gt;
-
-void evaluate();
-void push(char);
-char pop();
-int prec(char);
-
-char infix[30], postfix[30], stack[30];
-int top = -1;
-
-void main()
-{
-  printf(&quot;\n Enter the valid infix expression:&quot;);
-  scanf(&quot;%s&quot;, infix);
-  evaluate();
-  printf(&quot;\nThe entered infix expression is :\n %s \n&quot;, infix);
-  printf(&quot;\nThe corresponding postfix expression is :\n %s \n&quot;, postfix);
-}
-
-void evaluate()
-{
-  int i = 0, j = 0;
-  char symb, temp;
-
-  push(&#x27;#&#x27;);
-
-  for (i = 0; infix[i] != &#x27;\0&#x27;; i++)
-  {
-
-      symb = infix[i];
-      switch (symb)
-      {
-      case &#x27;(&#x27;:
-        push(symb);
-        break;
-
-      case &#x27;)&#x27;:
-        temp = pop();
-        while (temp != &#x27;(&#x27;)
-        {
-           postfix[j] = temp;
-           j++;
-           temp = pop();
-        }
-        break;
-      case &#x27;+&#x27;:
-      case &#x27;-&#x27;:
-      case &#x27;*&#x27;:
-      case &#x27;/&#x27;:
-      case &#x27;%&#x27;:
-      case &#x27;^&#x27;:
-      case &#x27;$&#x27;:
-        while (prec(stack[top]) &gt;= prec(symb))
-        {
-           temp = pop();
-           postfix[j] = temp;
-           j++;
-        }
-        push(symb);
-        break;
-      default:
-        postfix[j] = symb;
-        j++;
-      }
-    }
-    while (top &gt; 0)
-    {
-      temp = pop();
-      postfix[j] = temp;
-      j++;
-    }
-    postfix[j] = &#x27;\0&#x27;;
-}
-
-void push(char item)
-{
-  top = top + 1;
-  stack[top] = item;
-}
-
-char pop()
-{
-  char item;
-  item = stack[top];
-  top = top - 1;
-  return item;
-}
-
-int prec(char symb)
-{
-   int p;
-   switch (symb)
-   {
-   case &#x27;#&#x27;:
-      p = -1;
-      break;
-
-    case &#x27;(&#x27;:
-    case &#x27;)&#x27;:
-      p = 0;
-      break;
-
-    case &#x27;+&#x27;:
-    case &#x27;-&#x27;:
-      p = 1;
-      break;
-
-    case &#x27;*&#x27;:
-    case &#x27;/&#x27;:
-    case &#x27;%&#x27;:
-      p = 2;
-      break;
-
-    case &#x27;^&#x27;:
-    case &#x27;$&#x27;:
-       p = 3;
-       break;
-    }</code></pre>
+   }</code></pre>
 </section>
-<section class="card" data-search="suffix evaluation &amp; tower of hanoi return p; } sample output: enter the expression : a+b*c abc*+ enter the expression : (a+b)*c+(d-a) ab+c*da-+ 27 data structures laboratory - bcsl305 enter the expression : ((4+8)(6-5))/((3-2)(2+2)) 48+65-32-22+/ 28 data structures laboratory - bcsl305 5a) design, develop and implement a program in c for the following stack applications evaluation of suffix expression with single digit operands and operators: +, -, *, /, %, ^">
-  <div class="head"><h2><span class="num">5</span> Suffix Evaluation &amp; Tower of Hanoi</h2>
-  <button class="copy" data-copy="5">📋 Copy</button></div>
-  <details><summary>Question</summary><p class="q">return p; } SAMPLE OUTPUT: Enter the expression : a+b*c abc*+ Enter the expression : (a+b)*c+(d-a) ab+c*da-+ 27 DATA STRUCTURES LABORATORY - BCSL305 Enter the expression : ((4+8)(6-5))/((3-2)(2+2)) 48+65-32-22+/ 28 DATA STRUCTURES LABORATORY - BCSL305 5A) Design, Develop and Implement a Program in C for the following Stack Applications Evaluation of Suffix expression with single digit operands and operators: +, -, *, /, %, ^</p></details>
-  <pre><code id="code-5">#include &lt;stdio.h&gt;
+<section class="card" data-search="5a suffix expression evaluation stack postfix">
+  <div class="head"><h2><span class="num">5A</span> Suffix Expression Evaluation</h2>
+  <button class="copy" data-copy="5a">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">5A) Design, Develop and Implement a Program in C for the following Stack Applications: Evaluation of Suffix expression with single digit operands and operators: +, -, *, /, %, ^</p></details>
+  <pre><code id="code-5a">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #include &lt;ctype.h&gt;
 #include &lt;math.h&gt;
@@ -548,81 +427,13 @@ int evaluateExpression(char* expression)
    }
    }
    return pop();
-   }
-                                     (OR)
-  #include&lt;stdio.h&gt;
-
-#include&lt;stdlib.h&gt;
-
-#include&lt;math.h&gt;
-
-int i, top = -1;
-
-int op1, op2, res, s[20];
-char postfix[90], symb;
-
-void push(int item)
-{
-  top = top + 1;
-  s[top] = item;
-}
-
-int pop()
-{
-   int item;
-   item = s[top];
-   top = top - 1;
-   return item;
-}
-
-void main()
-{
-  printf(&quot;\nEnter a valid postfix expression:\n&quot;);
-  scanf(&quot;%s&quot;, postfix);
-  for (i = 0; postfix[i] != &#x27;\0&#x27;; i++)
-  {
-     symb = postfix[i];
-     if (isdigit(symb))
-     {
-        push(symb - &#x27;0&#x27;);
-     }
-     else
-     {
-        op2 = pop();
-        op1 = pop();
-        switch (symb)
-        {
-        case &#x27;+&#x27;:
-           push(op1 + op2);
-           break;
-        case &#x27;-&#x27;:
-           push(op1 - op2);
-           break;
-
-            case &#x27;*&#x27;:
-              push(op1 * op2);
-              break;
-            case &#x27;/&#x27;:
-              push(op1 / op2);
-              break;
-            case &#x27;%&#x27;:
-              push(op1 % op2);
-              break;
-            case &#x27;$&#x27;:
-            case &#x27;^&#x27;:
-              push(pow(op1, op2));
-              break;
-            default:
-              push(0);
-            }
-        }
-    }
-    res = pop();
-    printf(&quot;\n Result = %d&quot;, res);
-}
-
-/* ---------- 5B) Tower of Hanoi ---------- */
-#include &lt;stdio.h&gt;
+   }</code></pre>
+</section>
+<section class="card" data-search="5b tower of hanoi recursion">
+  <div class="head"><h2><span class="num">5B</span> Tower of Hanoi</h2>
+  <button class="copy" data-copy="5b">📋 Copy</button></div>
+  <details><summary>Question</summary><p class="q">5B) C Program for Tower of Hanoi</p></details>
+  <pre><code id="code-5b">#include &lt;stdio.h&gt;
 
     // C recursive function to solve tower of hanoi puzzle
     void towerOfHanoi(int n, char from_rod, char to_rod, char aux_rod)
@@ -642,33 +453,7 @@ void main()
          int n = 4; // Number of disks
          towerOfHanoi(n, &#x27;A&#x27;, &#x27;C&#x27;, &#x27;B&#x27;);              // A, B and C are names of rods
          return 0;
-   }
-
-                                        (OR)
-  #include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-
-void tower(int n, char beg, char aux, char end)
-{
-    if (n &gt; 1)
-  {
-    tower(n - 1, beg, end, aux);
-    printf(&quot;\nMove disc %d from %c to %c&quot;, n, beg, end);
-    tower(n - 1, aux, beg, end);
-  }
-  else
-    {
-      printf(&quot;\nMove disc %d from %c to %c&quot;, n, beg, end);
-    }
-}
-void main()
-{
-    int n;
-    printf(&quot;\nEnter the number of discs: \n&quot;);
-    scanf(&quot;%d&quot;, &amp; n);
-    tower(n, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;);
-    printf(&quot;\n\nTotal Number of moves are: %d&quot;, (int) pow(2, n) - 1);
-}</code></pre>
+   }</code></pre>
 </section>
 <section class="card" data-search="circular queue of characters sample output: move disk 1 from rod a to rod b move disk 2 from rod a to rod c move disk 1 from rod b to rod c move disk 3 from rod a to rod b move disk 1 from rod c to rod a move disk 2 from rod c to rod b move disk 1 from rod a to rod b move disk 4 from rod a to rod c move disk 1 from rod b to rod c move disk 2 from rod b to rod a move disk 1 from rod c to rod a move disk 3 from rod b to rod c move disk 1 from rod a to rod b move disk 2 from rod a to rod c move disk 1 from rod b to rod c 33 data structures laboratory - bcsl305 34 data structures laboratory - bcsl305 circular queue: 6 .design, develop and implement a menu driven program in c for the following operations on circular queue of characters (array implementation of queue with maximum size max) a. insert an element on to circular queue b. delete an element from circular queue c. demonstrate overflow and underflow situations on circular queue d. display the status of circular queue e. exit support the program with appropriate functions for each of the above operations.">
   <div class="head"><h2><span class="num">6</span> Circular Queue of Characters</h2>
